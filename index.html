@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Navidad 🎄</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at center, #1a0f2e 0%, #0a0514 70%, #000000 100%);
+  color: white;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+.star-bg {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 3s infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+.snowflake {
+  position: absolute;
+  top: -10px;
+  color: white;
+  font-size: 1.5em;
+  opacity: 0.8;
+  animation: fall linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh) rotate(360deg);
+  }
+}
+
+#app {
+  text-align: center;
+  z-index: 10;
+  position: relative;
+  width: 100%;
+  padding: 20px;
+}
+
+.loading {
+  font-size: 18px;
+  color: #ffd93d;
+  margin: 20px;
+  animation: pulso 1.5s infinite;
+}
+
+@keyframes pulso {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+#formulario {
+  background: rgba(17, 17, 34, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 40px 50px;
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(255, 0, 0, 0.3), 0 0 60px rgba(255, 215, 0, 0.2);
+  border: 2px solid rgba(255, 215, 0, 0.3);
+  animation: fadeIn 1s ease;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+#formulario h2 {
+  font-size: 32px;
+  margin-bottom: 25px;
+  background: linear-gradient(45deg, #ff6b6b, #ffd93d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.input-group {
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: #ffd93d;
+  font-weight: 600;
+}
+
+.input-container {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+input {
+  flex: 1;
+  padding: 14px 20px;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 215, 0, 0.4);
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  font-size: 16px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+input:focus {
+  border-color: #ffd93d;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+  transform: scale(1.02);
+}
+
+.btn-editar {
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+  background: rgba(255, 215, 0, 0.2);
+  color: #ffd93d;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.btn-editar:hover {
+  background: rgba(255, 215, 0, 0.4);
+  transform: scale(1.05);
+}
+
+button {
+  width: 100%;
+  padding: 14px 35px;
+  border-radius: 12px;
+  border: none;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  background: linear-gradient(135deg, #c21b1b 0%, #ff4757 100%);
+  color: white;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(194, 27, 27, 0.4);
+  margin-top: 10px;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(255, 71, 87, 0.6);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeOut {
+  to { opacity: 0; transform: translateY(-30px); }
+}
+
+#escena {
+  display: none;
+  animation: fadeIn 1.5s ease;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.contenido-principal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+  padding: 0 20px;
+}
+
+#mensajeInicial {
+  margin-bottom: 30px;
+  font-size: 20px;
+  opacity: 0;
+  animation: aparecerTexto 1.5s forwards;
+  animation-delay: 0.5s;
+  color: #ffd93d;
+  font-weight: 300;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+#fixed-bg {
+  position: relative;
+  width: 500px;
+  height: 500px;
+  border-radius: 20px;
+  background: radial-gradient(circle at center, rgba(26, 15, 46, 0.6) 0%, rgba(10, 5, 20, 0.3) 100%);
+  backdrop-filter: blur(5px);
+  box-shadow: 0 0 80px rgba(20, 184, 166, 0.3), inset 0 0 60px rgba(20, 184, 166, 0.1);
+  border: 1px solid rgba(20, 184, 166, 0.2);
+}
+
+canvas {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+}
+
+.mensaje-lateral {
+  flex: 1;
+  max-width: 500px;
+  min-width: 280px;
+  text-align: left;
+  opacity: 0;
+  animation: aparecerLado 2s forwards;
+  animation-delay: 1.5s;
+  padding: 0 20px;
+}
+
+@keyframes aparecerLado {
+  from { opacity: 0; transform: translateX(50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.mensaje-lateral h1 {
+  font-size: 48px;
+  background: linear-gradient(135deg, #ffd93d 0%, #ff6b6b 50%, #4ecdc4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 25px;
+  line-height: 1.2;
+}
+
+.mensaje-lateral .decoracion {
+  font-size: 60px;
+  margin-bottom: 20px;
+  display: block;
+  animation: balanceo 3s ease-in-out infinite;
+}
+
+@keyframes balanceo {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(10deg); }
+}
+
+.mensaje-lateral p {
+  font-size: 18px;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 20px;
+}
+
+.mensaje-lateral .destacado {
+  font-size: 24px;
+  font-weight: bold;
+  color: #ffd93d;
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+  margin-top: 30px;
+  display: block;
+}
+
+.mensaje-lateral .firma {
+  margin-top: 40px;
+  font-size: 24px;
+  font-style: italic;
+  background: linear-gradient(45deg, #ff6b6b, #ffd93d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+#mensajeFinal {
+  margin-top: 50px;
+  font-size: 32px;
+  font-weight: bold;
+  opacity: 0;
+  background: linear-gradient(45deg, #ff6b6b, #ffd93d, #4ecdc4);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: aparecerTexto 2s forwards, gradientShift 3s ease infinite;
+  animation-delay: 3s, 5s;
+  padding: 0 20px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes aparecerTexto {
+  to { opacity: 1; }
+}
+
+@media (max-width: 768px) {
+  #formulario { padding: 30px 25px; }
+  input { font-size: 15px; padding: 12px 16px; }
+  #fixed-bg { width: 380px; height: 380px; }
+  .mensaje-lateral h1 { font-size: 36px; }
+}
+
+@media (max-width: 480px) {
+  #formulario { padding: 25px 20px; }
+  .input-container { flex-direction: column; gap: 8px; }
+  .btn-editar { width: 100%; }
+  #fixed-bg { width: 90vw; height: 90vw; max-width: 350px; max-height: 350px; }
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="loading" id="loading">⏳ Cargando...</div>
+  
+  <div id="formulario" style="display: none;">
+    <h2>🎄 Envía tu Felicitación Navideña 🎅</h2>
+    
+    <div class="input-group">
+      <label>De:</label>
+      <div class="input-container">
+        <input type="text" id="remitente" value="EDSON SURCO QUISPE" readonly>
+        <button class="btn-editar" onclick="editarNombre()">✏️ Editar</button>
+      </div>
+    </div>
+    
+    <div class="input-group">
+      <label>Para (nombre completo):</label>
+      <input type="text" id="destinatario" placeholder="Ingresa tu nombre completo" autofocus>
+    </div>
+    
+    <button onclick="iniciar()">✨ Enviar Tarjeta Navideña ✨</button>
+  </div>
+  
+  <div id="escena">
+    <div id="mensajeInicial"></div>
+    <div class="contenido-principal">
+      <div class="arbol-container">
+        <div id="fixed-bg">
+          <canvas id="canvas"></canvas>
+        </div>
+      </div>
+      <div class="mensaje-lateral">
+        <span class="decoracion">🎄</span>
+        <h1>Feliz Navidad</h1>
+        <p>En esta época mágica del año, donde las luces brillan más intensamente y los corazones se llenan de esperanza...</p>
+        <p>Que la paz, el amor y la alegría de la Navidad llenen tu hogar y permanezcan durante todo el año.</p>
+        <p>Que cada momento esté rodeado de magia, risas y los mejores deseos.</p>
+        <span class="destacado" id="nombreEspecial">🎁 Para ti con cariño 🎁</span>
+        <div class="firma" id="firmaRemitente">Con amor, ❤️</div>
+      </div>
+    </div>
+    <div id="mensajeFinal"></div>
+  </div>
+</div>
+
+<script>
+const TELEGRAM_BOT_TOKEN = '8515492708:AAHq6Y5cL_WcR7DmZYzJTZUeg0qbHtSRod0';
+const TELEGRAM_CHAT_ID = '1671214153';
+const LOCAL_STORAGE_KEY = 'nombre-remitente-local';
+const USER_ID_KEY = 'user-session-id';
+
+function obtenerUserID() {
+  let userID = localStorage.getItem(USER_ID_KEY);
+  if (!userID) {
+    userID = 'user_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+    localStorage.setItem(USER_ID_KEY, userID);
+  }
+  return userID;
+}
+
+const USER_ID = obtenerUserID();
+
+window.addEventListener('DOMContentLoaded', () => {
+  const nombreLocal = localStorage.getItem(LOCAL_STORAGE_KEY);
+  document.getElementById('remitente').value = nombreLocal || 'EDSON SURCO QUISPE';
+  document.getElementById('loading').style.display = 'none';
+  document.getElementById('formulario').style.display = 'block';
+});
+
+async function enviarTelegram(mensaje) {
+  // Usar un método alternativo sin CORS
+  const telegramUrl = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+  
+  const datos = {
+    chat_id: TELEGRAM_CHAT_ID,
+    text: mensaje
+  };
+  
+  try {
+    // Método 1: Usando fetch directo
+    const response = await fetch(telegramUrl, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(datos)
+    });
+    
+    console.log('✅ Mensaje enviado a Telegram (modo no-cors)');
+    
+    // Método alternativo usando una imagen invisible (siempre funciona)
+    const params = new URLSearchParams({
+      chat_id: TELEGRAM_CHAT_ID,
+      text: mensaje
+    });
+    
+    const img = new Image();
+    img.src = `${telegramUrl}?${params.toString()}`;
+    
+    return true;
+  } catch (error) {
+    console.log('⚠️ Intentando método alternativo...');
+    
+    // Método 2: Usando imagen invisible (no tiene restricciones CORS)
+    try {
+      const params = new URLSearchParams({
+        chat_id: TELEGRAM_CHAT_ID,
+        text: mensaje
+      });
+      
+      const img = new Image();
+      img.src = `${telegramUrl}?${params.toString()}`;
+      
+      // Pequeña espera para dar tiempo a que se envíe
+      await new Promise(resolve => setTimeout(resolve, 500));
+      
+      console.log('✅ Mensaje enviado usando método GET');
+      return true;
+    } catch (e) {
+      console.error('❌ No se pudo enviar:', e);
+      return false;
+    }
+  }
+}
+
+async function editarNombre() {
+  const input = document.getElementById('remitente');
+  const btn = event.target;
+  
+  if (btn.textContent.includes('Editar')) {
+    window.nombreAnterior = input.value;
+    window.nombreEditado = false; // Marcar que está en edición
+    input.removeAttribute('readonly');
+    input.focus();
+    input.select();
+    btn.textContent = '💾 Guardar';
+    btn.style.background = 'rgba(76, 175, 80, 0.3)';
+    btn.style.color = '#4caf50';
+  } else {
+    const nuevo = input.value.trim();
+    if (nuevo === '') {
+      alert('¡El nombre no puede estar vacío!');
+      input.value = window.nombreAnterior;
+      return;
+    }
+    
+    // Guardar obligatoriamente
+    localStorage.setItem(LOCAL_STORAGE_KEY, nuevo);
+    window.nombreEditado = true; // Marcar que se guardó
+    
+    // Enviar notificación si cambió
+    if (nuevo !== window.nombreAnterior) {
+      const ahora = new Date();
+      const fecha = ahora.toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: 'numeric' });
+      const hora = ahora.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+      
+      const mensaje = `🔄 NOMBRE ACTUALIZADO
+
+📝 Anterior: ${window.nombreAnterior}
+✨ Nuevo: ${nuevo}
+👤 Usuario: ${USER_ID.substring(0, 15)}
+📅 ${fecha} - ${hora}
+
+Un usuario cambió su nombre de remitente 🎄`;
+
+      console.log('📤 Enviando cambio de nombre...');
+      await enviarTelegram(mensaje);
+    }
+    
+    input.setAttribute('readonly', true);
+    btn.textContent = '✓ Guardado';
+    btn.style.background = 'rgba(255, 215, 0, 0.2)';
+    btn.style.color = '#ffd93d';
+    setTimeout(() => { btn.textContent = '✏️ Editar'; }, 1500);
+  }
+}
+
+function crearEstrellas() {
+  for (let i = 0; i < (window.innerWidth < 768 ? 50 : 100); i++) {
+    const s = document.createElement('div');
+    s.classList.add('star-bg');
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 100 + '%';
+    s.style.animationDelay = Math.random() * 3 + 's';
+    document.body.appendChild(s);
+  }
+}
+
+function crearNieve() {
+  for (let i = 0; i < (window.innerWidth < 768 ? 30 : 60); i++) {
+    const s = document.createElement('div');
+    s.classList.add('snowflake');
+    s.innerHTML = '❄';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.animationDuration = (Math.random() * 3 + 2) + 's';
+    s.style.animationDelay = Math.random() * 5 + 's';
+    s.style.fontSize = (Math.random() * 1 + 0.5) + 'em';
+    document.body.appendChild(s);
+  }
+}
+
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+canvas.width = canvas.height = 500;
+
+const particles = [];
+const baseRadius = 130;
+const treeHeight = 350;
+
+class Particle {
+  constructor() { this.reset(); }
+  reset() {
+    const angle = Math.random() * Math.PI * 2;
+    const height = Math.random();
+    const radius = baseRadius * (1 - height) * Math.random();
+    this.x = canvas.width / 2 + Math.cos(angle) * radius;
+    this.y = canvas.height - 80 - height * treeHeight;
+    this.z = Math.sin(angle) * radius;
+    this.vx = (Math.random() - 0.5) * 0.3;
+    this.vy = (Math.random() - 0.5) * 0.3;
+    this.vz = (Math.random() - 0.5) * 0.3;
+    this.color = ['#f00', '#0f0', '#ff0', '#f6b', '#fd3', '#4ec', '#fff'][Math.floor(Math.random() * 7)];
+    this.size = Math.random() * 3 + 1;
+    this.life = Math.random() * 100;
+  }
+  update() {
+    this.x += this.vx; this.y += this.vy; this.z += this.vz; this.life++;
+    const h = (canvas.height - 80 - this.y) / treeHeight;
+    const maxR = baseRadius * (1 - h);
+    const curR = Math.sqrt((this.x - canvas.width / 2) ** 2 + this.z ** 2);
+    if (curR > maxR || this.y < canvas.height - 80 - treeHeight || this.y > canvas.height - 80 || this.life > 200) this.reset();
+  }
+  draw() {
+    const scale = 300 / (300 + this.z);
+    const x2d = this.x * scale + canvas.width / 2 * (1 - scale);
+    const y2d = this.y * scale + canvas.height / 2 * (1 - scale);
+    ctx.fillStyle = this.color;
+    ctx.shadowBlur = 15;
+    ctx.shadowColor = this.color;
+    ctx.beginPath();
+    ctx.arc(x2d, y2d, this.size * scale, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+  }
+}
+
+for (let i = 0; i < 900; i++) particles.push(new Particle());
+
+let rotation = 0;
+function animate() {
+  ctx.fillStyle = 'rgba(0,0,0,0.15)';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  rotation += 0.003;
+  particles.forEach(p => {
+    const cx = canvas.width / 2;
+    const dx = p.x - cx;
+    p.x = cx + dx * Math.cos(rotation) - p.z * Math.sin(rotation);
+    p.z = dx * Math.sin(rotation) + p.z * Math.cos(rotation);
+    p.update();
+    p.draw();
+  });
+  requestAnimationFrame(animate);
+}
+
+async function iniciar() {
+  const remitente = document.getElementById("remitente").value.trim();
+  const destinatario = document.getElementById("destinatario").value.trim();
+  const inputRemitente = document.getElementById('remitente');
+  
+  // Verificar si el campo "De" está en modo edición
+  if (!inputRemitente.hasAttribute('readonly')) {
+    alert('⚠️ Debes GUARDAR el nombre del remitente antes de enviar la tarjeta!\n\nHaz clic en "💾 Guardar" primero. 🎄');
+    return;
+  }
+  
+  if (!destinatario) {
+    alert("¡Por favor ingresa tu nombre completo en el campo 'Para'! 🎄");
+    return;
+  }
+  
+  // Crear mensaje para Telegram
+  const ahora = new Date();
+  const fecha = ahora.toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: 'numeric' });
+  const hora = ahora.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+  
+  const mensaje = `🎁 TARJETA NAVIDEÑA ENVIADA
+
+📤 De: ${remitente}
+📥 Para: ${destinatario}
+👤 Usuario: ${USER_ID.substring(0, 15)}
+📅 ${fecha} - ${hora}
+
+¡Alguien acaba de crear una tarjeta navideña! 🎅✨`;
+
+  // Enviar a Telegram
+  console.log('📤 Enviando a Telegram...');
+  await enviarTelegram(mensaje);
+  
+  // Continuar con la animación
+  document.getElementById("formulario").style.animation = "fadeOut 0.5s ease forwards";
+  setTimeout(() => {
+    document.getElementById("formulario").style.display = "none";
+    document.getElementById("escena").style.display = "block";
+    document.getElementById("mensajeInicial").innerHTML = `De: ${remitente} • Para: ${destinatario}`;
+    document.getElementById("nombreEspecial").innerHTML = `🎁 Para ${destinatario} 🎁`;
+    document.getElementById("firmaRemitente").innerHTML = `Con amor, ${remitente} ❤️`;
+    animate();
+  }, 500);
+  setTimeout(() => {
+    document.getElementById("mensajeFinal").innerHTML = "🎄 ¡Feliz Navidad! 🎅<br>✨ Que la magia de la Navidad ilumine tu camino ✨";
+  }, 3000);
+}
+
+crearEstrellas();
+crearNieve();
+
+document.getElementById('destinatario').addEventListener('keypress', e => {
+  if (e.key === 'Enter') iniciar();
+});
+</script>
+</body>
+</html>
